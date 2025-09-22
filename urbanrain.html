@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aasma Acharya | Urban Heat Islands and Short-Duration Extreme Rainfall</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .navbar {
+      margin-top: 5px; /* This controls the space between the URL bar and navbar */
+      height: 48px;
+      min-height: 0;
+      padding: 0 0;
+      color: #333;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center; /* Center navbar horizontally */
+    }
+    .navbar ul {
+      margin: 0;
+      padding: 0;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center; /* Center list items */
+      width: 100%;
+    }
+    .navbar li {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      list-style: none;
+    }
+    .navbar a {
+      padding: 0 28px;
+      height: 48px;
+      line-height: 48px;
+      font-size: 22px; /* Increased font size */
+      font-family: 'Montserrat', sans-serif;
+      color: var(--lighttext); /* Adjust for visibility */
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .navbar a.active,
+    .navbar a:hover {
+      color: var(--accent); /* Highlight on hover/active */
+    }
+
+    /* Section title and body text adjustments */
+    h1 {
+      font-size: 60px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 20px;
+      color: var(--accent);
+    }
+    h2 {
+      font-size: 32px; /* Increased size for project title */
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 12px;
+      color: var(--accent); /* Section title color */
+      font-style: normal;   /* Non-italic */
+    }
+    h3 {
+      font-size: 24px;
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 30px;
+      margin-top: 80px;
+      color: var(--accent); /* Match section title color */
+      font-style: normal;   /* Non-italic */
+    }
+    p, li {
+      font-size: 22px; /* Increased font size */
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.7;
+      color: var(--darktext);
+    }
+    ul {
+      margin-bottom: 80px;
+    }
+    .plot-btn {
+      padding: 22px 60px;      /* Make button bigger */
+      font-size: 32px;         /* Larger font size */
+      font-family: 'Montserrat', sans-serif;
+      background: var(--accent, #7c4dff);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: background 0.2s;
+      display: block;
+      margin: 0 auto;          /* Center the button */
+      text-align: center;
+    }
+    .plot-btn:hover {
+      background: #5e35b1;
+    }
+    .section-spacing {
+      margin-top: 80px;
+      margin-bottom: 80px;
+    }
+    /* You can adjust the values above to increase or decrease spacing.
+       For example, use margin-top: 80px; margin-bottom: 80px; for more space,
+       or margin-top: 40px; margin-bottom: 40px; for less space. */
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+ <!-- Navigation Bar -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <!--<li><a href="#about">About Me</a></li>-->
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="#projects">Projects</a></li>
+    </ul>
+  </nav>
+  <!-- Wrapper -->
+  <div id="wrapper" class="divided">
+
+
+  <!-- Project Title & Banner -->
+  <div style="background-color: var(--alternative); margin-top: 40px;" class="section-spacing">
+    <div style="max-width: 1600px; margin: 0 auto;">
+      <div class="grid_background_col2">
+        <div class="desktop">
+          <div class="about_cont" style="display: flex; flex-direction: row; align-items: center; justify-content: center;">
+            <div style="flex: 0 0 900px; display: flex; justify-content: flex-end;">
+              <img src="../images/flood.jpg" class="project-image" style="max-width: 800px; width: 100%; height: auto; border-radius: 10px; margin-right: 30px;">
+            </div>
+            <div class="about-right" style="display: flex; flex-direction: column; align-items: center;">
+          <div class="about-text" style="width: 100%;">
+            <h2 style="text-align:center; padding-bottom: 5px; color:#352f3b; font-size: 36px;font-weight: bold; font-family: 'Montserrat', sans-serif;">
+              Is city heat driving localized extreme rainfall in midsized U.S. cities?
+            </h2>
+            <h3 style="font-style: italic; text-align: center; font-weight:normal;font-size: 24px;">
+              A case study of Richmond, Virginia
+            </h3>
+          </div>
+          <div style="margin-top: 18px; display: flex; justify-content: center; width: 100%;">
+            <a class="button_blk" href="../pdfs/Master'sThesis_AasmaAcharya.pdf" target="_blank" style="padding: 12px 32px; font-size: 22px; font-family: 'Montserrat', sans-serif; background: var(--accent); color: #352f3b; border: none; border-radius: 6px; text-decoration: none; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: background 0.2s;">
+              Full Master's Thesis
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Colored Banner for Team/Advisor/Committee -->
+  <div style="background:  #eee7f5; color: #250445; padding: 1px 0; text-align: center; margin-bottom: 32px;" class="section-spacing">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <h3 style="margin-bottom: 18px; margin-top:18px; 26px; font-weight: 700;">Team</h3>
+      <p style="font-size: 22px; margin-bottom: 10px;"><b>Aasma Acharya</b></p>
+      <p style="font-size: 22px; margin-bottom: 10px;"><b>Advisor:</b> Dr. Zafer Boybeyi</p>
+      <p style="font-size: 22px;"><b>Committee:</b> Dr. James L. Kinter, Dr. Luis Ortiz</p>
+    </div>
+  </div>
+
+  <!-- Project Description -->
+  <div style="background-color: var(--lightmain)" class="section-spacing">
+    <div style="max-width: 1600px; margin: 0 auto;">
+      <div class="desktop">
+        <div class="grid_background_col">
+          <div class="proj-info-cont" style="text-align:left;">
+            <p><b></b></p>
+            <p>This project investigates whether a midsized U.S. city like Richmond exhibits urban-induced rainfall anomalies and how these patterns are influenced by strong surface urban heat island (SUHI) conditions. The study analyzed summers (2011–2021) using high-resolution hourly precipitation and land surface temperature datasets.</p>
+            
+            <h3>Context:</h3>
+            <p>
+              In recent years, Southside Richmond has experienced frequent pluvial floods, where intense storm rainfall has overwhelmed the city’s aging combined sewer and stormwater network (Tanner et al., 2023).
+              Research on flood response to rainfall structure shows that highly localized precipitation, with sharp spatial heterogeneity, can easily overwhelm small to medium urban watersheds (Zhou et al., 2021; Zhu et al., 2018).
+              Localized extremes in rainfall, particularly when amplified by urban-induced heat anomalies, may therefore intensify flood risk in already susceptible neighborhoods.
+            </p>
+            <p>By linking surface urban heat with localized rainfall extremes, this project provides insights into how midsized U.S. cities may face heightened flood risks under intensified Urban Heat Island condition. The findings highlight the importance of integrating urban heat signals into local climate risk assessments and resilience planning.</p>
+          </div>
+        </div>
+      </div>
+      <h3>Approach:</h3>
+      <ul>
+        <li>Used 4 km Stage IV precipitation data to identify hourly extremes (RI95 and RI99).</li>
+        <li>Used 5 km GHA-LST data to calculate SUHI intensity.</li>
+        <li>Developed a workflow to preprocess rainfall, extract extremes, and generate composites under SUHI95/99 conditions.</li>
+        <li>Included a +3 hour lag analysis to examine SUHI as a precursor to rainfall anomalies.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Results Section -->
+  <div style="background-color: var(--alternative)" class="section-spacing">
+    <div style="max-width: 1600px; margin: 0 auto;">
+      <div class="grid_background_col2">
+        <h3>Key Results:</h3>
+        <ul>
+          <li><b>Urban anomalies observed:</b> Heavy rainfall clusters over Richmond’s core and southeastern downwind region.</li>
+          <li><b>Extreme rainfall nearly doubled:</b> Urban core + downwind experienced ~2× exceedances compared to upwind areas.</li>
+          <li><b>Hotter afternoons matter:</b> Strong SUHI conditions frequently preceded intense downpours.</li>
+          <li><b>Localized extremes amplify flood risk:</b> Spatial rainfall heterogeneity threatens vulnerable neighborhoods with aging drainage systems.</li>
+          <li><b>Compound climate stressors:</b> SUHI + extreme rainfall highlight growing risk of flash flooding.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plots -->
+  <div style="background-color: " class="section-spacing">
+    <div style="1600px; margin: 0 auto;">
+      <h3>Plots highlights:</h3>
+      <div class="gallery style2 medium onscroll-fade-in onload-fade-in" style="margin-bottom: 40px; background-color: #f1edf4; overflow-x: auto; white-space: nowrap;">
+        <!-- Gallery Items -->
+        <article class="plot-hover" style="display: inline-block; vertical-align: top; width: 620px; margin-right: 48px; position: relative;">
+          <div style="display:block; position:relative;">
+            <img src="../images/Thesis/Picture1.svg" alt="Figure 1: Composite 700 hPa wind vectors..." style="width:580px; height:410px; object-fit:contain; border-radius:8px; margin-bottom:12px;" />
+            <div class="plot-overlay">
+              <button class="plot-btn" onclick="openModal('plot1-modal'); return false;">View Plot</button>
+            </div>
+          </div>
+        </article>
+        <article class="plot-hover" style="display: inline-block; vertical-align: top; width: 620px; margin-right: 48px; position: relative;">
+          <div style="display:block; position:relative;">
+            <img src="../images/Thesis/Picture2.svg" alt="Figure 2: Wind rose plots..." style="width:580px; height:410px; object-fit:contain; border-radius:8px; margin-bottom:12px;" />
+            <div class="plot-overlay">
+              <button class="plot-btn" onclick="openModal('plot2-modal'); return false;">View Plot</button>
+            </div>
+          </div>
+        </article>
+        <article class="plot-hover" style="display: inline-block; vertical-align: top; width: 620px; margin-right: 48px; position: relative;">
+          <div style="display:block; position:relative;">
+            <img src="../images/Thesis/Picture3.svg" alt="Figure 3: Boxplots comparing upwind vs. downwind precipitation intensity." style="width:580px; height:410px; object-fit:contain; border-radius:8px; margin-bottom:12px;" />
+            <div class="plot-overlay">
+              <button class="plot-btn" onclick="openModal('plot3-modal'); return false;">View Plot</button>
+            </div>
+          </div>
+        </article>
+        <article class="plot-hover" style="display: inline-block; vertical-align: top; width: 620px; position: relative;">
+          <div style="display:block; position:relative;">
+            <img src="../images/Thesis/picture4.svg" alt="Figure 4: Composite anomaly maps of RI95 under high- vs. low-SUHI conditions." style="width:580px; height:410px; object-fit:contain; border-radius:8px; margin-bottom:12px;" />
+            <div class="plot-overlay">
+              <button class="plot-btn" onclick="openModal('plot4-modal'); return false;">View Plot</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="about_me_interests_cont_pg2 section-spacing" style="margin-top: 140px;background-color: #eeebf1;">
+  <div class="about_me_interests_pg2" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+    <h2>Contact</h2>
+    <p style="margin-top: 20px;"><strong>Please feel free to contact me at my email address or through my LinkedIn Account below.</strong></p>
+    <p><strong>Email: aashmaacharya12@gmail.com</strong></p>
+    <div style="display: flex; gap: 28px; align-items: center; justify-content: center; margin-top: 10px;">
+      <a href="https://www.linkedin.com/in/aasma-acharya-244b321a9" target="_blank" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
+        <i class="fa fa-linkedin" style="font-size: 28px; margin-right: 8px;"></i>
+        <span style="font-size: 22px;">LinkedIn</span>
+      </a>
+      <a href="https://github.com/aasma" target="_blank" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
+        <i class="fa fa-github" style="font-size: 28px; margin-right: 8px;"></i>
+        <span style="font-size: 22px;">GitHub</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+  <div class="bottom_footer section-spacing">
+    <p><small>&copy; 2025, Aasma Acharya</small></p>
+  </div>
+
+  <script src="../scripts/icon.js"></script>
+  <script src="../scripts/scroll.js"></script>
+  <script src="../scripts/slider.js"></script>
+
+  <!-- Modal Popups for each plot -->
+<div id="plot1-modal" class="plot-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#fff; padding:32px; border-radius:12px; max-width:900px; margin:40px auto; text-align:center; position:relative;">
+    <span style="position:absolute; top:12px; right:18px; font-size:32px; cursor:pointer;" onclick="closeModal('plot1-modal')">&times;</span>
+    <img src="../images/Thesis/Picture1.svg" alt="Figure 1" style="width:100%; max-width:850px; height:auto; margin-bottom:18px;">
+    <div>
+      <h3 style="font-size: 26px;">Figure 1</h3>
+      <p style="font-size: 18px;">Composite 700 hPa wind vectors during extreme precipitation hours over the Richmond domain for summer (JJA, 2011–2021). The left panel shows the mean wind direction and magnitude during RI95 exceedance hours (rainfall intensity above 95th percentile); the right panel shows the same for RI99 exceedance hours (rainfall intensity above 95th percentile). </p>
+    </div>
+  </div>
+</div>
+<div id="plot2-modal" class="plot-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#fff; padding:32px; border-radius:12px; max-width:900px; margin:40px auto; text-align:center; position:relative;">
+    <span style="position:absolute; top:12px; right:18px; font-size:32px; cursor:pointer;" onclick="closeModal('plot2-modal')">&times;</span>
+    <img src="../images/Thesis/Picture2.svg" alt="Figure 2" style="width:100%; max-width:850px; height:auto; margin-bottom:18px;">
+    <div>
+      <h3 style="font-size: 26px;">Figure 2</h3>
+      <p style="font-size: 18px;">Wind rose plots of 700 hPa wind direction and speed during extreme precipitation hours (JJA, 2011–2021) over the Richmond domain.</p>
+    </div>
+  </div>
+</div>
+<div id="plot3-modal" class="plot-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#fff; padding:32px; border-radius:12px; max-width:900px; margin:40px auto; text-align:center; position:relative;">
+    <span style="position:absolute; top:12px; right:18px; font-size:32px; cursor:pointer;" onclick="closeModal('plot3-modal')">&times;</span>
+    <img src="../images/Thesis/Picture3.png" alt="Figure 3" style="width:100%; max-width:850px; height:auto; margin-bottom:18px;">
+    <div>
+      <h3 style="font-size: 26px;">Figure 3</h3>
+      <p style="font-size: 18px;">Boxplots of RI95for the comparison of extreme precipitation intensity during afternoon hours (16–23 UTC) between the upwind and downwind sectors in the northern (left) and southern (right) quadrants of the R2 domain. Each boxes represents the interquartile range, with medians marked inside and whiskers extending to 1.5× IQR. Upwind and downwind classification is based on the composite of the prevailing wind direction at 700 hpa during extreme precipitating hours. Across both quadrants, the downwind regions generally exhibit higher median values and wider upper tails, suggesting greater intensity and variability of afternoon precipitation extremes in downwind sectors.</p>
+    </div>
+  </div>
+</div>
+<div id="plot4-modal" class="plot-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#fff; padding:32px; border-radius:12px; max-width:900px; margin:40px auto; text-align:center; position:relative;">
+    <span style="position:absolute; top:12px; right:18px; font-size:32px; cursor:pointer;" onclick="closeModal('plot4-modal')">&times;</span>
+    <img src="../images/Thesis/picture4.png" alt="Figure 4" style="width:100%; max-width:850px; height:auto; margin-bottom:18px;">
+    <div>
+      <h3 style="font-size: 26px;">Figure 4</h3>
+      <p style="font-size: 18px;">Composite anomaly maps of RI95 (hourly precipitation exceeding the 95th percentile) during summer (JJA) from 2011 to 2021 over Richmond, Virginia. The left panel (Composite A) shows the SUHI-influenced composite (A), consisting of extreme precipitation hours occurring within or following above average urban heat island (SUHI) events. The right panel (Composite B) shows the control composite (B), including extreme precipitation hours under below-average SUHI conditions, excluding all the hours that’s within composite A. Both maps are centered on Richmond, with prevailing 700 hPa wind direction indicated. Color shading represents the spatial distribution of summertime hourly extreme precipitation (kg/m²).</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(id) {
+  document.getElementById(id).style.display = 'flex';
+}
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+// Optional: close modal on background click
+document.querySelectorAll('.plot-modal').forEach(function(modal) {
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>
+<script>
+function openModal(id) {
+  document.getElementById(id).style.display = 'flex';
+}
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+// Optional: close modal on background click
+document.querySelectorAll('.plot-modal').forEach(function(modal) {
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>
+});
+</script>
+</body>
+</html>
+

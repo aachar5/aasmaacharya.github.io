@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aasma Acharya |CESM/CLM Simulation</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    .navbar {
+      margin-top: 5px; /* This controls the space between the URL bar and navbar */
+      height: 48px;
+      min-height: 0;
+      padding: 0 0;
+      color: #333;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center; /* Center navbar horizontally */
+    }
+    .navbar ul {
+      margin: 0;
+      padding: 0;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center; /* Center list items */
+      width: 100%;
+    }
+    .navbar li {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      list-style: none;
+    }
+    .navbar a {
+      padding: 0 28px;
+      height: 48px;
+      line-height: 48px;
+      font-size: 22px; /* Increased font size */
+      font-family: 'Montserrat', sans-serif;
+      color: var(--lighttext); /* Adjust for visibility */
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .navbar a.active,
+    .navbar a:hover {
+      color: var(--accent); /* Highlight on hover/active */
+    }
+
+    /* Section title and body text adjustments */
+    h1 {
+      font-size: 60px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 20px;
+      color: var(--accent);
+    }
+    h2 {
+      font-size: 36px; /* Increased size for project title */
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 12px;
+      color: var(--accent); /* Section title color */
+      font-style: normal;   /* Non-italic */
+    }
+    h3 {
+      font-size: 40px; /* Increased section title size */
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 30px;
+      margin-top: 80px;
+      color: var(--accent); /* Match section title color */
+      font-style: normal;   /* Non-italic */
+    }
+    p, li {
+      font-size: 25px; /* Slightly reduced for better readability */
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.8; /* Increased line height for better readability */
+      color: var(--darktext);
+      font-weight: 400; /* Added font weight for better visibility */
+    }
+    ul {
+      margin-bottom: 80px;
+    }
+    .plot-btn {
+      padding: 22px 60px;      /* Make button bigger */
+      font-size: 32px;         /* Larger font size */
+      font-family: 'Montserrat', sans-serif;
+      background: var(--accent, #7c4dff);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: background 0.2s;
+      display: block;
+      margin: 0 auto;       /* Center the button */
+      text-align: center;
+    }
+    .plot-btn:hover {
+      background: #5e35b1;
+    }
+    .section-spacing {
+      margin-top: 80px;
+      margin-bottom: 80px;
+    }
+    /* You can adjust the values above to increase or decrease spacing.
+       For example, use margin-top: 80px; margin-bottom: 80px; for more space,
+       or margin-top: 40px; margin-bottom: 40px; for less space. */
+  </style>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+ <!-- Navigation Bar -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="#projects">Projects</a></li>
+    </ul>
+  </nav>
+  <!-- Wrapper -->
+  <div id="wrapper" class="divided">
+
+
+  <!-- Project Title & Banner -->
+  <div style="background-color: var(--alternative); margin-top: 20px;" class="section-spacing">
+    <div style="max-width: 1600px; margin: 0 auto;">
+      <div style="text-align: center; padding: 0 20px;">
+        <!-- Title above the figure -->
+        <div style="margin-bottom: 30px;">
+          <h2 style="text-align: center; padding-bottom: 10px; color: #352f3b; font-size: 40px; font-weight: 800; font-family: 'Montserrat', sans-serif; margin-bottom: 20px;">
+            Simulating climate response to increased urban land fraction using
+CLM5 in CESM 2.1.5
+          </h2>
+          <div style="margin-top: 20px; display: flex; justify-content: center; width: 100%;">
+            <a class="button_blk" href="cesm1.html" target="_blank" style="padding: 15px 40px; font-size: 25px; font-family: 'Montserrat', sans-serif; background: var(--accent); color: #352f3b; border: none; border-radius: 8px; text-decoration: none; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: background 0.2s;">
+              In a Nutshell
+            </a>
+          </div>
+        </div>
+        
+        <!-- Larger figure below title -->
+        <div style="text-align: center; margin: 30px 0;">
+          <img src="../images/cesm/bannerpic.png" class="project-image" style="max-width: 1000px; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.2);">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Colored Banner for Team/Advisor/Committee -->
+  <div style="background:  #eee7f5; color: #250445; padding: 20px 0; text-align: center; margin-bottom: 20px; margin-top: 20px;" class="section-spacing">
+    <div style="max-width: 1000px; margin: 0 auto;">
+      <p style="font-size: 25px; margin-bottom: 8px; margin-top: 0; font-weight: 700;"><b>Course: Earth System Modelling </b></p>
+      <p style="font-size: 25px; margin-bottom: 8px; font-weight: 700;"><b>George Mason University</b></p>
+      <p style="font-size: 25px; margin-bottom: 0; font-weight: 700;"><b> Land Component of Community Earth System Model</b></p>
+    </div>
+  </div>
+
+  <!-- Project Description -->
+  <div style="background-color: var(--lightmain)" class="section-spacing">
+    <div style="max-width: 1600px; margin: 0 auto;">
+      <div class="desktop">
+        <div class="grid_background_col">
+          <div class="proj-info-cont" style="text-align:left;">
+           
+            <h3>Abstract:</h3>
+            <p>
+                Urban areas significantly influence local and regional climates through modified land surface
+                characteristics and anthropogenic activities, leading to intensified thermal properties of both the
+                land surface and the atmosphere. Prior studies have shown that urban land surface properties can
+                affect broader-scale atmospheric processes through land-atmosphere feedback. However,
+                accurately representing urban processes in global climate models remains a challenge and is still
+                an evolving area. The sensitivity of atmospheric and surface variables to changes in urban land
+                cover is important for improving model performance and their ability to capture urban induced
+                impacts. This study applies the Community Earth System Model (CESM), using its Community
+                Land Model (CLM) component, which includes detailed urban surface parameterizations, to assess
+                how changes in urban land fraction affect near-surface temperature and surface energy balance.
+                The experiment involves increasing the urban land fraction by 50% and 80% over the Eastern
+                United States while decreasing natural vegetation by the same proportion. Results show an
+                increase of up to 3 W/m² in ground sensible heat flux in some regions, while changes in 2-meter
+                air temperature, ground temperature, and internal building air temperature remained below 0.5 K
+                for the 50% increase scenario. These findings suggest CESM can detect subtle yet meaningful
+                thermal responses to urban expansion.
+          </div>
+        </div>
+      </div>
+      <h3>Introduction:</h3>
+      <ul>
+        <P>Urban surfaces, characterized by their impervious nature, high thermal conductivity, and emissions
+            of anthropogenic heat, significantly influence the local climate. Unlike natural surfaces, urban
+            materials such as concrete and asphalt have low albedo, high heat storage capacity, and reduced
+            permeability. This leads to a distinct temperature contrast between urban and rural areas,
+            commonly known as the Urban Heat Island effect (Oke et al., 2017). The heat released from urban
+            surfaces and other anthropogenic sources (e.g., energy consumption) creates significant impacts
+            on meteorological thermal variables, including near-surface air temperature, ground surface
+            temperature, evaporation, and latent heat and other meteorological variables (Qian et al., 2022).
+            The Community Earth System Model (CESM) is often used to simulate changes in urban land use
+            and assess the sensitivity of the atmosphere to alterations in land surface properties(Sun et al.,
+            2024). The CESM captures land surface spatial heterogeneity in terms of land units that represent
+            different land cover types within sub-grid units (Oleson et al., 2013). In this sub-grid approach,
+            each land unit or fraction within a grid cell experiences the same atmospheric conditions at the
+            bottom of the atmosphere, but it produces varied responses in land surface and near-surface
+            properties, such as surface temperature and near-surface air temperature (Lawrence et al., 2019) .
+            This interaction between the urban surface and the lower atmosphere is managed by the Community Land Model Urban (CLMU) parameterization of CESM, based on a concept called
+            the urban canyon by (Oleson & Feddema, 2020).
+            <p>The Community Land Model (CLM), part of the Community Earth System Model (CESM),
+                incorporates urban representation, which is valuable for studying the variability of surface and air
+                temperatures in response to feedback from impervious and built-up surfaces. This framework
+                allows the model to adapt based on specific forcings or changes in prescribed land surface
+                variables, as determined by sensitivity experiments (Lawrence et al., 2016). This project aims to
+                investigate the sensitivity of land surface and near-surface variables to changes in the prescribed
+                static land surface properties in the CLM surface data input file. Specifically, I will observe the
+                response of sensible heat from the ground (FSH), 2-meter air temperature (TSA), ground
+                temperature (TG), and internal building air temperature (TBUILD) to an increase in urban land
+                fraction (PCT_URBAN) in the land input file. This is an uncoupled land-only experiment, meaning
+                that feedback from the atmosphere to the land is inactive. Instead, I will explore how the
+                atmosphere interacts with changes in land surface properties. This sensitivity study is designed to
+                understand how an increase in urban land surface could potentially alter atmospheric conditions
+                and climate over a 10-year simulation period, starting from the default initialization state.</p>
+        </ul>
+    </div>
+  </div>
+<!-- Project Description -->
+<div style="background-color: var(--lightmain)" class="section-spacing">
+    <div style="max-width: 1600px; margin: 0 auto;">
+      <div class="desktop">
+        <div class="grid_background_col">
+          <div class="proj-info-cont" style="text-align:left;">
+           
+            <h3><!-- Project Description -->
+  <div style="background-color: var(--lightmain)" class="section-spacing">
+    <div style="max-width: 1600px; margin: 0 auto;">
+      <div class="desktop">
+        <div class="grid_background_col">
+          <div class="proj-info-cont" style="text-align:left;">
+           
+            <h3>Materials and Methods:</h3>
+            <!-- Placeholder image after Materials and Methods title -->
+            <div style="text-align:center; margin: 16px 0 32px 0;">
+              <!-- TODO: replace src with actual image path -->
+              <img src="../images/cesm/subgridlevel.png" style="max-width: 800px; width: 100%; height: auto; border-radius: 8px; display: inline-block;">
+      <div style="font-size:18px; color:#555; margin-top:8px;">Figure 1: Schematic representation for Sub grid level heterogeneity of land surface and hierarchy in clm5 for classification of land
+        properties. The classification tree demonstrates how a grid cell is further delineated into different sub classes and box on the top
+        shows division of grid cell where V means vegetated, U means urban, C means crop, G: glacier, L: lake etc.(Lawrence et al., 2019)
+        https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018MS001583 </div>
+            </div>
+
+            <h2 style="font-size: 32px; font-weight: 700;">Model Description:</h2>
+            <p>
+                The Community Land Model (CLM5) is the version 5 default land component of
+CESM2(http://www.cesm.ucar.edu/models/cesm2/ ) that represents land surface spatial
+heterogeneity in subgrid level (Lawrence et al., 2019). In this approach, each grid cell of land
+surface consists of various units, column and patches based on surface features. The land units
+represented are natural vegetation, lake, glacier, urban areas, crop land, wetlands, other water
+bodies (as shown in figure 1). This means per grid cells is composed of fraction/percentage of land
+surface with each property that exist in that location. The urban Representation based on urban
+land parameterization Community Land Model Urban (CLMU) (Oleson and Feddema, 2019) that
+simulates urban climate at urban scale. Urban areas are further classified by this parameterization
+into three classes that are tall building urban areas (TBD), high density (HD) urban areas and
+medium density urban areas (MD). CLMU classifies these urban unit further into different urban
+surfaces: building walls, impervious surface, roofs, urban vegetated surface, streets etc. which are
+in scale of an urban canyon (Oke et al., 2017, Lawrence et al., 2019).
+<p>CLMU is responsible for carrying out calculation for any surface energy fluxes, physical
+    interaction, hydrological interaction between urban land surface and the atmosphere. Any changes
+    in urban surface features for example albedo, heat flux from building, increase in impervious road,
+    urban vegetation etc. directly modifies the surface flux into the atmosphere and properties such as
+    sensible heat, ground heat, near surface air temperature, reflected and absorbed longwave by the
+    surface and many more variables. The human influenced factor such as waste heat from buildings,
+    anthropogenic fluxes exchange from built-up surface are integrated into the model by using
+    building energy model that computes on detailed representation at a building scale (Oleson and
+    Feddema, 2020).</p>
+    <h2 style="font-size: 32px; font-weight: 700;">Experimental Design and Setup:</h2>
+            
+
+    <!-- Experimental design summary table -->
+    <div style="overflow-x:auto; margin: 16px 0 28px 0;">
+      <table style="width:100%; border-collapse: collapse; font-size: 22px;">
+        <thead>
+          <tr>
+            <th style="border:1px solid #ccc; padding:10px; text-align:left;">Run</th>
+            <th style="border:1px solid #ccc; padding:10px; text-align:left;">fsurdat</th>
+            <th style="border:1px solid #ccc; padding:10px; text-align:left;">Urban % Change</th>
+            <th style="border:1px solid #ccc; padding:10px; text-align:left;">Mask/region</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="border:1px solid #ccc; padding:10px;">Control</td>
+            <td style="border:1px solid #ccc; padding:10px;">Default fsurdat</td>
+            <td style="border:1px solid #ccc; padding:10px;">No change</td>
+            <td style="border:1px solid #ccc; padding:10px;">Baseline</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #ccc; padding:10px;">Exp1</td>
+            <td style="border:1px solid #ccc; padding:10px;">surfdata_modified10PCT.nc</td>
+            <td style="border:1px solid #ccc; padding:10px;">+10% urban</td>
+            <td style="border:1px solid #ccc; padding:10px;">Eastern U.S.</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #ccc; padding:10px;">Exp2</td>
+            <td style="border:1px solid #ccc; padding:10px;">surfdata_modified50PCT.nc</td>
+            <td style="border:1px solid #ccc; padding:10px;">+50% urban</td>
+            <td style="border:1px solid #ccc; padding:10px;">Same region</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div> 
+    <p>
+        This project used CESM 2.1.5 to carry out Land_only sensitivity of thermal land and atmospheric
+variables such as sensible heat flux from ground (FSH), Ground Temperature (TG), 2m air
+Temperature (TSA), and internal urban building energy to change in prescribed land surface
+dataset in CLM. In this experiment, atmosphere is uncoupled meaning no feedback from
+atmosphere is feeding back in reproducing land surface data. The simulations were executed for
+10-year spin-up using Satellite Phenology (SP) and land-only compset “l2000clm50Sp” (Li et al.,
+2022) with initialization time 2000. The control run included default prescribed surface data file
+and initialization period to simulate monthly output for sensible heat flux from ground (FSH),
+Ground Temperature (TG), 2m air Temperature (TSA), and internal urban building energy (TBUILD). This simulation was run to compare against two other experiments with the changes
+in static prescribed land surface data (as shown in the table 1 below). The resolution used for all
+the runs is f09_g17 (1° 𝑎𝑡𝑚𝑜𝑠𝑝ℎ𝑒𝑟𝑒, ~0.9° 𝑙𝑎𝑛𝑑) which is supported by given land compset
+(available on https://docs.cesm.ucar.edu/models/cesm2/config/2.1.3/compsets.html ).</p>
+<p>CLM simulates based on static parameters that is prescribed land surface input data which is used
+during the initialization process. The “UrbanParamsType” is a module that is responsible for
+reading the static land inputs prescribed before initialization (Sun et al.,2023). One of the static
+land inputs read during initialization is ‘fsurdat’ that specifies static land surface properties such
+as Urban fraction per grid cell in percentage (PCT_URBAN), vegetation fraction per grid cell in
+percentage (PCT_NATVEG), cropped fraction in percentage (PCT_CROP), Soil types, sand/clay
+fractions, vegetation cover and structure, urban density classes (TBD, HD, MD), land mask,
+elevation, leaf area index and other land surface variables. Generally, in CESM each land unit
+interacts with CAM separately, but this project looks at uncoupled runs.</p>
+<p>The experiment setup to compare against baseline were executed modifying the urban land fraction
+which is represented by PCT_URBAN in ‘fsurdat’, surface data file. Each experiment was
+modified adding extra urban land surface and decreasing vegetated land surface so that increase in
+one land surface per grid cell could be balanced out by decrease in other land surface properties in
+that grid cell. The two experiments were carried out adding 10% and 50% more PCT_URBAN to
+all urban density classes: TBD, MD and HD while decreasing vegetated surface, PCT_NATVEG
+by the same amount (see figure 2 below). This study intended to apply the changes over urban land
+units of eastern CONUS and explore what response this change would trigger on thermal
+parameter of land and atmosphere. The representation of total urban land unit (TBD+HD+MD)
+default and after changes is shown in the figure 2 below. Simulations were submitted to reproduce
+monthly output variables for 10 years after the initialization period with changes in static
+prescribed variables.</p>
+    </div>
+
+    <!-- Placeholder image after Experimental Design description -->
+    <div style="text-align:center; margin: 16px 0 32px 0;">
+      <!-- TODO: replace src with actual image path -->
+      <img src="../images/cesm/picture1.png" style="max-width: 2000px; width: 100%; height: auto; border-radius: 8px; display: inline-block;">
+      <div style="font-size:18px; color:#555; margin-top:8px;">Figure 2:a) PCT_URBAN in default fsurdat file over eastern US before any changes, b) PCT_urban after +50% changes and c)
+        difference between before and after changes, d) PCT_NATVEG in default fsurdat file over eastern US before any changes, e)
+        PCT_NATVEG after decreasing by the same amount the PCT_URBAN increased per grid cell, f) difference in PCT_NATVEG
+        before and after</div>
+    </div>
+          </div>
+        </div>
+      </div>
+        </div>
+      </div>
+      <!-- Project Description -->
+  <div style="background-color: var(--lightmain)" class="section-spacing">
+    <div style="max-width: 1600px; margin: 0 auto;">
+      <div class="desktop">
+        <div class="grid_background_col">
+          <div class="proj-info-cont" style="text-align:left;">
+           
+            <h3>Results:</h3>
+            <p>
+                The monthly climatological differences in sensible heat from the ground (FSH) (W/m²) between
+the control run and the +50% PCT_URBAN experiment revealed some interesting results,
+particularly in certain regions of South Asia and the Tibetan Plateau throughout all months (Figure
+3). These areas consistently exhibited a higher difference in sensible heat from the ground. This
+observation suggests that the increase in urban land fraction may have significantly impacted South
+Asia and the Tibetan Plateau. The results indicate that although urban land changes were applied
+to unintended regions than Eastern CONUS, the surface variable, namely sensible heat, increased
+and responded positively in those specific areas.</p>
+<p>Certain areas in South Asia, specifically over the Indo-Gangetic Plain, showed a significant
+increase in sensible heat, with an increase of up to +3 W/m² in June climatology (figure 4a). This
+increase is attributed to the rise in urban land fraction per grid cell. In contrast, during August
+climatology, the increased urban land fraction resulted in a rise of up to +1.2 W/m² in sensible heat
+from the ground in some parts of northern China (figure 4c).</p>
+<p>An increase in internal urban building air temperature (K) in response to changes in urban land
+cover can consistently be observed across the same Asian regions for all-month climatology,
+although the feedback is relatively small, approximately +0.13 K (Figure 5). This indicates that
+indoor air temperature (T_BUILD) is still affected by an increase in urban land area within the
+grid cell of the CESM urban representation, even if the effect is minor. T_BUILD increases for all
+summer seasons, reaching +0.17 K above the control run for June climatology (Figure 5).</p>
+          </div>
+        </div>
+            <!-- Results image placeholders (replace src with actual paths later) -->
+            <!-- Results Figures: One per row -->
+<div style="margin-top: 24px;">
+
+    <div style="text-align:center; background:#f8f9fa; border:1px dashed #cfcfcf; border-radius:10px; padding:20px; margin-bottom:24px;">
+      <img src="../images/cesm/Result1.png" alt="Result figure 1"
+           style="width:100%; max-width:1000px; height:auto; ">
+      <div style="font-size:18px; color:#555; margin-top:8px;">Figure 3: Sensible heat from ground (W/m^2) monthly climatological difference between control run and +50% increase in urban
+        land fraction per grid cell</div>
+    </div>
+  
+    <div style="text-align:center; background:#f8f9fa; border:1px dashed #cfcfcf; border-radius:10px; padding:20px; margin-bottom:24px;">
+      <img src="../images/cesm/Result2.png" alt="Result figure 2"
+           style="width:100%; max-width:2000px; 
+           ">
+      <div style="font-size:18px; color:#555; margin-top:8px;">Figure 4: June, July and august climatological differences of sensible heat from ground calculated from control experiment minus
+        the +50% Urban_PCT run</div>
+    </div>
+  
+    <div style="text-align:center; background:#f8f9fa; border:1px dashed #cfcfcf; border-radius:10px; padding:20px; margin-bottom:24px;">
+      <img src="../images/cesm/Result3.png" alt="Result figure 3"
+           style="width:100%; max-width:1000px;">
+      <div style="font-size:18px; color:#555; margin-top:8px;">Figure 5: Difference between monthly climatology of internal urban building air temperature (Kelvin) between control run minus
+        +50% increase in Urban_PCT experiment</div>
+    </div>
+  
+    <div style="text-align:center; background:#f8f9fa; border:1px dashed #cfcfcf; border-radius:10px; padding:20px; margin-bottom:24px;">
+      <img src="../images/cesm/Result4.png" alt="Result figure 4"
+           style="width:100%; max-width:2000px;">
+      <div style="font-size:18px; color:#555; margin-top:8px;">Figure 6: South Asian region areas where comparatively significant changes were observed</div>
+    </div>
+  <p>Notably, these regions exhibit the highest internal urban building air temperatures in the control
+    run compared to other areas (see figure in the supplemental material), which may have been
+    exacerbated by the increase in urban land fraction. Furthermore, the monthly climatology shows a
+    greater difference in Ground Temperature (TG, in Kelvin) for areas with a +50% urban percentage,
+    indicating a significant increase in these same regions (see figure for the difference in TG). This
+    confirms that the intended modifications for the Eastern CONUS region have been instead applied
+    to these parts of the Asian continent while updating the 'fsurdat' file. However, the +50% only
+    trigger insignificant changes ~ +0.07 kelvin (figure 7) for TG while just ~0.03 k for 2m air
+    temperature (figure 8).</p>
+  </div>
+  <div style="text-align:center; background:#f8f9fa; border:1px dashed #cfcfcf; border-radius:10px; padding:20px; margin-bottom:24px;">
+    <img src="../images/cesm/Result5.png" alt="Result figure 4"
+         style="width:100%; max-width:2000px;">
+    <div style="font-size:18px; color:#555; margin-top:8px;">Figure 7: Difference between monthly climatology of Ground temperature (Kelvin) between control run minus +50% increase in
+        Urban_PCT experiment.</div>
+  </div>
+  <div style="text-align:center; background:#f8f9fa; border:1px dashed #cfcfcf; border-radius:10px; padding:20px; margin-bottom:24px;">
+    <img src="../images/cesm/Result6.png" alt="Result figure 4"
+         style="width:100%; max-width:2000px;">
+    <div style="font-size:18px; color:#555; margin-top:8px;">Figure 8: Difference between monthly climatology of 2m air temperature (Kelvin) between control run minus +50% increase in
+        Urban_PCT experiment.</div>
+  </div>
+  <p>Exploring the response of ground temperature (TG), sensible heat from the ground (FSH), 2-meter
+    air temperature (TSA), and internal urban building temperature (TBUILD (waste heat from
+    building air conditioning) revealed varied impacts in relation to changes in urban land fraction.
+    Among all these thermal parameters, sensible heat from the ground exhibited a significant
+    response, while the others showed only minor increases, still indicating some sensitivity. Overall,
+    this suggests that the Community Earth System Model (CESM) with the Community Land Model
+    (CLM) version 5.0 is sensitive to surface data and changes in urban land use, even without
+    atmospheric coupling or active feedback mechanisms. Notably, a modest 10% increase in the
+    urban land fraction (PCT_URBAN) did not trigger any significant changes, indicating that CESM
+    does not demonstrate sensitivity to such a small alteration in urban area. Although these changes
+    in thermal meteorological variables are relatively minor, the findings imply that urbanization
+    affects ground temperature, sensible heat flux from impervious surfaces, and internal building
+    temperatures.</p>
+    <p>One limitation of this study is that the masking was applied to unintended regions, specifically the
+        Indo-Gangetic Plain in South Asia, some portion of East Asia particularly the Tibetan Plateau,
+        rather than focusing on the Eastern CONUS (Continental United States). The choice of where to
+        apply the increase in urban land fraction per grid cell is important because sensitivity can be
+        amplified if the selected grid cell or region already has an urban fraction.</p>
+        <p>In future studies, it would be beneficial to apply the increment specifically to areas that are already
+            urbanized, rather than to unurbanized regions. This approach can enhance the magnitude of
+            sensitivity, making it more meaningful for analyzing the thermal response to changes in land
+            surface properties. Additionally, incorporating atmospheric feedback through a fully coupled
+            model can improve the experiment and lead to more practical simulations. Such Experiments can
+            be crucial to understand potential future climate scenarios under expanding urban footprints.</p>
+          </div>
+        </div>
+      </div>
+  
+         
+
+
+  <!-- Contact -->
+  <div class="about_me_interests_cont_pg2 section-spacing" style="margin-top: 140px;background-color: #eeebf1;">
+  <div class="about_me_interests_pg2" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+    <h2>Contact</h2>
+    <p style="margin-top: 20px;"><strong>Please feel free to contact me at my email address or through my LinkedIn Account below.</strong></p>
+    <p><strong>Email: aashmaacharya12@gmail.com</strong></p>
+    <div style="display: flex; gap: 28px; align-items: center; justify-content: center; margin-top: 10px;">
+      <a href="https://www.linkedin.com/in/aasma-acharya-244b321a9" target="_blank" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
+        <i class="fa fa-linkedin" style="font-size: 28px; margin-right: 8px;"></i>
+        <span style="font-size: 22px;">LinkedIn</span>
+      </a>
+      <a href="https://github.com/aasma" target="_blank" style="display: flex; align-items: center; text-decoration: none; color: inherit;">
+        <i class="fa fa-github" style="font-size: 28px; margin-right: 8px;"></i>
+        <span style="font-size: 22px;">GitHub</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+  <div class="bottom_footer section-spacing">
+    <p><small>&copy; 2025, Aasma Acharya</small></p>
+  </div>
+
+  <script src="../scripts/icon.js"></script>
+  <script src="../scripts/scroll.js"></script>
+  <script src="../scripts/slider.js"></script>
+
+  <!-- Modal Popups for each plot -->
+<div id="plot1-modal" class="plot-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#fff; padding:32px; border-radius:12px; max-width:900px; margin:40px auto; text-align:center; position:relative;">
+    <span style="position:absolute; top:12px; right:18px; font-size:32px; cursor:pointer;" onclick="openModal('plot1-modal')">&times;</span>
+    <img src="../images/cesm/Result1.png" alt="Figure 1" style="width:100%; max-width:850px; height:auto; margin-bottom:18px;">
+    
+  </div>
+</div>
+<div id="plot2-modal" class="plot-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#fff; padding:32px; border-radius:12px; max-width:900px; margin:40px auto; text-align:center; position:relative;">
+    <span style="position:absolute; top:12px; right:18px; font-size:32px; cursor:pointer;" onclick="openModal('plot2-modal')">&times;</span>
+    <img src="../images/cesm/Result2.png" alt="Figure 2" style="width:100%; max-width:850px; height:auto; margin-bottom:18px;">
+    
+  </div>
+</div>
+<div id="plot3-modal" class="plot-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#fff; padding:32px; border-radius:12px; max-width:900px; margin:40px auto; text-align:center; position:relative;">
+    <span style="position:absolute; top:12px; right:18px; font-size:32px; cursor:pointer;" onclick="openModal('plot3-modal')">&times;</span>
+    <img src="../images/cesm/Result3.png" alt="Figure 3" style="width:100%; max-width:850px; height:auto; margin-bottom:18px;">
+    
+  </div>
+</div>
+<div id="plot4-modal" class="plot-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.8); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#fff; padding:32px; border-radius:12px; max-width:800px; margin:40px auto; text-align:center; position:relative;">
+    <span style="position:absolute; top:12px; right:18px; font-size:32px; cursor:pointer;" onclick="openModal('plot4-modal')">&times;</span>
+     <img src="../images/cesm/Result4.png" alt="Figure 4" style="width:50%; max-width:400px; height:300px; margin-bottom:10px; object-fit: contain;">
+    
+  </div>
+</div>
+
+<script>
+function openModal(id) {
+  document.getElementById(id).style.display = 'flex';
+}
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+// Optional: close modal on background click
+document.querySelectorAll('.plot-modal').forEach(function(modal) {
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>
+<script>
+function openModal(id) {
+  document.getElementById(id).style.display = 'flex';
+}
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+// Optional: close modal on background click
+document.querySelectorAll('.plot-modal').forEach(function(modal) {
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+});
+</script>
+</body>
+</html>
+});
+</script>
+</body>
+</html>
+

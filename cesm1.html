@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aasma Acharya | Simulating Climate Response to Urban Expansion</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>    .navbar {
+    margin-top: 5px; /* This controls the space between the URL bar and navbar */
+    height: 48px;
+    min-height: 0;
+    padding: 0 0;
+    color: #333;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center navbar horizontally */
+  }
+  .navbar ul {
+    margin: 0;
+    padding: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center list items */
+    width: 100%;
+  }
+  .navbar li {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+  }
+  .navbar a {
+    padding: 0 28px;
+    height: 48px;
+    line-height: 48px;
+    font-size: 22px; /* Increased font size */
+    font-family: 'Montserrat', sans-serif;
+    color: var(--lighttext); /* Adjust for visibility */
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .navbar a.active,
+  .navbar a:hover {
+    color: var(--accent); /* Highlight on hover/active */
+
+/* Section title and body text adjustments */
+h1 {
+      font-size: 60px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 20px;
+      color: var(--accent);
+    }
+    h2 {
+      font-size: 36px; /* Increased size for project title */
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 12px;
+      color: var(--accent); /* Section title color */
+      font-style: normal;   /* Non-italic */
+    }
+    h3 {
+      font-size: 40px; /* Increased section title size */
+      font-weight: 700;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 30px;
+      margin-top: 80px;
+      color: var(--accent); /* Match section title color */
+      font-style: normal;   /* Non-italic */
+    }
+    p, li {
+      font-size: 25px; /* Slightly reduced for better readability */
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.8; /* Increased line height for better readability */
+      color: var(--darktext);
+      font-weight: 400; /* Added font weight for better visibility */
+    }
+    ul {
+      margin-bottom: 80px;
+    }
+    .plot-btn {
+      padding: 22px 60px;      /* Make button bigger */
+      font-size: 32px;         /* Larger font size */
+      font-family: 'Montserrat', sans-serif;
+      background: var(--accent, #7c4dff);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: background 0.2s;
+      display: block;
+      margin: 0 auto;       /* Center the button */
+      text-align: center;
+    }
+    .plot-btn:hover {
+      background: #5e35b1;
+    }
+    .section-spacing {
+      margin-top: 80px;
+      margin-bottom: 80px;
+    }
+
+  }</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../resume.html">Resume</a></li>
+    <li><a href="../portfolio.html" class="active">Portfolio</a></li>
+  </ul>
+</nav>
+
+<!-- Project Header -->
+<section style="background:#f5f4fa; padding:60px 20px; text-align:center;">
+  <h1 style="font-size:40px; font-weight:800; margin-bottom:15px;">
+    Simulating Climate Response to Increased Urban Land Fraction
+  </h1>
+  <h3 style="font-style:italic; font-weight:400; color:#555;">
+    Using CLM5 in CESM 2.1.5 to test how urban expansion alters climate signals
+  </h3>
+  <div style="margin-top:25px;">
+    <a href="cesm.html" target="_blank" class="plot-btn">Full Report</a>
+  </div>
+</section>
+
+<!-- Overview -->
+<section style="background:#fafafa; padding:60px 20px;">
+    <div style="max-width:1500px; margin:0 auto;">
+      <h2>Overview</h2>
+  <ul style="font-size:25px; line-height:1.7;">
+    Urban expansion changes land–atmosphere interactions. This project used CESM’s Community Land Model (CLM5) to test how
+    increasing the fraction of urban land impacts surface energy fluxes and temperatures. I modified the prescribed land
+    surface dataset (<code>fsurdat</code>) to increase urban fraction by +10% and +50% across the Eastern U.S. and compared against a control run.
+  </ul>
+</section>
+
+<!-- Methods -->
+<section style="background:#fafafa; padding:60px 20px;">
+  <div style="max-width:1500px; margin:0 auto;">
+    <h2>Approach</h2>
+    <ul style="font-size:25px; line-height:1.7;">
+      <li>Ran land-only CLM5 simulations (f09_g17 resolution) for 10 years.</li>
+      <li>Increased urban fraction (PCT_URBAN) by +10% and +50%, balanced by decreasing vegetation (PCT_NATVEG).</li>
+      <li>Examined changes in sensible heat flux (FSH), ground temperature (TG), 2 m air temperature (TSA), and internal building air temperature (TBUILD).</li>
+    </ul>
+   < <img src="../images/cesm/picture1.png" style="max-width: 3000px; width: 100%; height: auto; border-radius: 8px; display: inline-block;">
+      <div style="font-size:18px; color:#555; margin-top:8px;">Figure 2:a) PCT_URBAN in default fsurdat file over eastern US before any changes, b) PCT_urban after +50% changes and c)
+        difference between before and after changes, d) PCT_NATVEG in default fsurdat file over eastern US before any changes, e)
+        PCT_NATVEG after decreasing by the same amount the PCT_URBAN increased per grid cell, f) difference in PCT_NATVEG
+        before and after</div> 
+  </div>
+</section>
+
+<!-- Key Findings -->
+<section style="background:#fafafa; padding:60px 20px;">
+    <div style="max-width:1500px; margin:0 auto;">
+      <h2>Key Findings</h2>
+  <div style="background:#f8f9fa; padding:25px; border-radius:12px; box-shadow:0 2px 12px rgba(0,0,0,0.1);">
+    <ul style="list-style:none; padding:0; font-size:25px; line-height:1.7;">
+      <li><strong>Sensible Heat Flux:</strong> Increased by up to +3 W/m² in some regions.</li>
+      <li><strong>Surface & Air Temps:</strong> Small but detectable changes (<0.5 K) in ground, 2 m air, and building air temperatures.</li>
+      <li><strong>Regional Sensitivity:</strong> Strongest signals appeared over South Asia/Tibetan Plateau due to unintended masking—showing model sensitivity.</li>
+      <li><strong>Scale of Change:</strong> 10% urban increase showed little effect, while +50% revealed meaningful signals.</li>
+    </ul>
+  </div>
+
+
+
+
+<!-- Implications -->
+  <section style="background:#fafafa; padding:60px 20px;">
+    <div style="max-width:1500px; margin:0 auto;">
+      <h2>Implications</h2>
+  <ul style="font-size:25px; line-height:1.7;">
+    <p> Even modest increases in urban land cover can alter surface energy fluxes. Results highlight the need for improved representation of urban processes in Earth system models.
+      Future work should apply changes over intended regions, test fully coupled simulations, and investigate compounded urban–climate risks.</p>
+  </ul>
+</section>
+
+
+
+<!-- Contact -->
+<div style="background:#eeebf1; padding:60px 20px; text-align:center;">
+  <h2>Contact</h2>
+  <p>Email: <strong>aashmaacharya12@gmail.com</strong></p>
+  <div style="margin-top:20px;">
+    <a href="https://www.linkedin.com/in/aasma-acharya-244b321a9" target="_blank"><i class="fa fa-linkedin" style="font-size:30px; margin:0 15px;"></i></a>
+    <a href="https://github.com/aasma" target="_blank"><i class="fa fa-github" style="font-size:30px; margin:0 15px;"></i></a>
+  </div>
+</div>
+
+<div class="bottom_footer" style="text-align:center; padding:20px;">
+  <p><small>&copy; 2025, Aasma Acharya</small></p>
+</div>
+
+</body>
+</html>
