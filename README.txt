@@ -3,7 +3,7 @@
 This repository contains the source code for my personal portfolio website.  
 The site highlights my background, research projects, publications, and professional journey as a Climate Science graduate and researcher.
 
- **Live Website:** [aachar5.github.io/aasmaacharya.io](https://aachar5.github.io/aasmaacharya.io/)
+ **Live Website:** [aachar5.github.io/aasmaacharya.io](https://aachar5.github.io/AasmaAcharya_Portfolio/)
 
 ---
 
