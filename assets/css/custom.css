@@ -36,15 +36,20 @@
   flex: 0 0 45%;            /* image ~45% width */
 }
 #about .image {
-  flex: 0 0 30%;      /* take only 30% of the section width */
-  max-height: 400px;  /* limit how tall it can get */
+  flex: 0 0 30%;
   display: flex;
-  align-items: center; /* vertically center the image */
+  align-items: flex-start;      /* vertical center */
+  justify-content: center;
+   margin-top: 100px; /* horizontal center within its flex box */
 }
+
+
+
 
 #about .image img {
   width: 100%;
-  height: auto;       /* maintain aspect ratio */
+  height: auto;
+  max-width: 300px; /* optional upper bound for portrait size */       /* maintain aspect ratio */
   object-fit: contain; /* don't crop */
   border-radius: 8px;
 }
